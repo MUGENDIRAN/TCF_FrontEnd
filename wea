@@ -1,0 +1,14 @@
+<!-- index.html -->
+<input id="city" placeholder="Enter city" />
+<button onclick="getWeather()">Get Weather</button>
+<div id="result"></div>
+
+<script>
+  async function getWeather() {
+    const city = document.getElementById('city').value;
+    const apiKey = 'YOUR_API_KEY'; // Get from openweathermap.org
+    const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`);
+    const data = await res.json();
+    document.getElementById('result').innerText = `${data.name}: ${data.main.temp}°C, ${data.weather[0].main}`;
+  }
+</script>
